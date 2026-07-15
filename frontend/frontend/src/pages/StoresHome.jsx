@@ -1,4 +1,6 @@
+import { useNavigate } from 'react-router-dom';
 import React from 'react';
+import Navbar from '../components/Navbar';
 import { 
   ArrowRight, 
   ChevronLeft, 
@@ -11,6 +13,7 @@ import {
 } from 'lucide-react';
 
 const StoreFront = () => {
+  const navigate = useNavigate();
   const categories = [
     { name: 'Groceries', icon: '🥦' },
     { name: 'Dairy', icon: '🥛' },
@@ -53,10 +56,32 @@ const StoreFront = () => {
       offer: 'Freshly baked daily',
       image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=600',
     },
+    {
+  id: 4,
+  name: 'Jadhav kirana Store',
+  rating: '4.7',
+  tag: 'Trusted Local',
+  deliveryTime: '15 mins',
+  categories: 'Groceries, Daily Essentials, Spices',
+  offer: 'Flat 10% off on first order',
+  image: 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&q=80&w=600',
+},
+{
+  id: 5,
+  name: 'Patel Fresh Mart',
+  rating: '4.6',
+  tag: 'Farm Fresh',
+  deliveryTime: '30 mins',
+  categories: 'Fruits, Vegetables, Organic Produce',
+  offer: 'Free delivery above ₹299',
+  image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=600',
+},
   ];
 
   return (
+   
     <div className="min-h-screen bg-gray-50 font-sans pb-20">
+      <Navbar />
       {/* Hero Banner */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <div className="relative rounded-3xl overflow-hidden h-[400px]">
@@ -147,9 +172,11 @@ const StoreFront = () => {
                     {store.id === 2 ? <Clock size={14} /> : <Truck size={14} />}
                     {store.offer}
                   </div>
-                  <button className="text-[#16a34a] font-bold text-xs flex items-center gap-1 group/btn">
-                    View Store <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
-                  </button>
+                  <button 
+                  onClick={() => navigate('/store/1')}
+                 className="bg-[#14532d] hover:bg-green-900 text-white font-bold py-4 px-6 rounded-full shadow-2xl flex items-center gap-3 transition-transform hover:scale-105">
+                   View Store →
+                 </button>
                 </div>
               </div>
             </div>

@@ -1,7 +1,10 @@
+import { useNavigate } from 'react-router-dom';
 import React from 'react';
 import { Leaf, Star, ChevronRight } from 'lucide-react';
 
+
 const LocalLoomLanding = () => {
+  const navigate = useNavigate();
   return (
     <div className="min-h-screen bg-gray-50 font-sans text-slate-900">
       {/* Navigation */}
@@ -17,9 +20,11 @@ const LocalLoomLanding = () => {
           <a href="#" className="hover:text-[#16a34a] transition-colors">How it Works</a>
           <a href="#" className="hover:text-[#16a34a] transition-colors">Vendors</a>
           <a href="#" className="hover:text-[#16a34a] transition-colors">Our Impact</a>
-          <button className="bg-[#16a34a] text-white px-6 py-2 rounded-full font-semibold hover:bg-green-700 transition-all shadow-sm">
-            Sign In
-          </button>
+          <button 
+         onClick={() => navigate('/login')}
+          className="bg-[#16a34a] text-white px-6 py-2 rounded-full font-semibold hover:bg-green-700 transition-all shadow-sm">
+         Sign In
+           </button>
         </div>
       </nav>
 
@@ -45,9 +50,9 @@ const LocalLoomLanding = () => {
           </p>
 
           <div className="flex flex-wrap items-center gap-6">
-            <button className="bg-[#16a34a] text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-green-700 transition-all shadow-lg shadow-green-200 flex items-center gap-2">
-              Get Started
-            </button>
+            <button onClick={() => navigate('/stores')} className="bg-[#16a34a] text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-green-700 transition-all shadow-lg shadow-green-200 flex items-center gap-2">
+            Get Started
+               </button>
             <div className="text-sm">
               <p className="text-slate-400 mb-1">Already a member?</p>
               <button className="text-[#16a34a] font-bold border-b-2 border-transparent hover:border-[#16a34a] transition-all">

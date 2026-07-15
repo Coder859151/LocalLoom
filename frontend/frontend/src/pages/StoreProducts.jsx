@@ -1,3 +1,4 @@
+import Navbar from '../components/Navbar';
 import { useCart } from '../context/CartContext';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
@@ -32,14 +33,18 @@ const [products, setProducts] = useState([]);
 
 useEffect(() => {
   axios.get(`${process.env.REACT_APP_API_URL}/products`)
-    .then(res => setProducts(res.data))
-    .catch(err => console.log(err));
+    .then(res => {
+      console.log('Products received:', res.data);
+      setProducts(res.data);
+    })
+    .catch(err => console.log('Error:', err));
 }, []);
           
       const { cart, addToCart } = useCart();
-
+        
   return (
     <div className="min-h-screen bg-gray-50 font-sans text-slate-900">
+     <Navbar cartCount={cart.length} />
       {/* Header */}
       <header className="bg-white sticky top-0 z-50 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between gap-6">
@@ -159,7 +164,8 @@ useEffect(() => {
           <section className="flex-1">
             <div className="flex items-center justify-between mb-8">
               <h2 className="text-2xl font-extrabold text-slate-800">{activeCategory}</h2>
-              <div className="flex gap-2">
+              <div className="flex items-center gap-3">
+          
                 <button className="flex items-center gap-2 border border-slate-200 px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-white">
                   <ArrowUpDown size={16} /> Sort
                 </button>
@@ -190,6 +196,12 @@ useEffect(() => {
                       {product.name}
                     </h4>
                     <p className="text-xs text-slate-400 font-medium">{product.weight}</p>
+                    <div className="space-y-1 pb-2">
+                  <h4 className="font-bold text-sm text-slate-800 leading-tight group-hover:text-green-700 transition-colors">
+    {product.name}
+               </h4>
+                 <p className="text-xs text-slate-400 font-medium">{product.weight}</p>
+                   </div>
                   </div>
 
                   <div className="flex items-center justify-between pt-2">

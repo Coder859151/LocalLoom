@@ -1,4 +1,7 @@
+import axios from 'axios';
 import { useCart } from '../context/CartContext';
+import Navbar from '../components/Navbar';
+
 import React, { useState } from 'react';
 import { 
   MapPin, 
@@ -14,6 +17,30 @@ import {
 
 const CheckoutPage = () => {
   const { cart } = useCart();
+  const [placing, setPlacing] = useState(false);
+
+const handlePlaceOrder = async () => {
+  setPlacing(true);
+  try {
+    const res = await axios.post(`${process.env.REACT_APP_API_URL}/orders`, {
+      user: "6a437883faf243da0c831577",
+      items: cart.map(item => ({
+        name: item.name,
+        price: item.price,
+        qty: item.qty
+      })),
+      totalAmount: cart.reduce((sum, item) => sum + item.price * item.qty, 0),
+      deliveryAddress: "B-402, Green Valley Apartments, Ambarnath",
+      paymentMethod: "COD"
+    });
+    alert("Order placed successfully!");
+    console.log(res.data);
+  } catch (err) {
+    console.log(err);
+    alert("Failed to place order");
+  }
+  setPlacing(false);
+};
   const [quantities, setQuantities] = useState({ milk: 2, onions: 1 });
 
   const updateQuantity = (item, delta) => {
@@ -25,6 +52,7 @@ const CheckoutPage = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans text-gray-900 pb-12">
+      <Navbar />
       {/* Main Content Container */}
       <div className="max-w-6xl mx-auto px-4 pt-8 pb-16">
         <h1 className="text-2xl font-bold mb-6">Checkout</h1>
@@ -165,9 +193,13 @@ const CheckoutPage = () => {
                 </div>
               </div>
 
-              <button className="w-full bg-[#14532d] hover:bg-[#166534] text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 transition-colors">
-                Place Order <ArrowRight size={18} />
-              </button>
+             <button 
+             onClick={handlePlaceOrder}
+             disabled={placing}
+             className="w-full bg-[#14532d] hover:bg-[#166534] text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+            >
+         { placing ? "Placing Order..." : "Place Order"} <ArrowRight size={18} />
+           </button>
             </div>
 
             {/* Safety Badge */}
